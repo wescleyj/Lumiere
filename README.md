@@ -112,11 +112,11 @@ cd ../backend && npm start
 
 ## 🎥 Vídeo de Apresentação
 
-* **Link da demonstração do sistema:** *Link do video*
+* **Link da demonstração do sistema:** *[Link do video](https://www.youtube.com/watch?v=sz5XqP6zgWA)*
 
 ## 👥 Integrantes
 
 * **GIOVANNI ESTEVAM DOS SANTOS** — *[GitHub](https://github.com/mavettse)*
 * **JOÃO VITOR LOPES FAGUNDES** — *[GitHub](https://github.com/joaovitorf4)*
 * **RAFAEL EUSTÁQUIO PINTO** — *[GitHub](https://github.com/rafaelrat)*
-* **WESCLEY JÚNIOR GONÇALVES NAVARRO** — *[GitHub](https://github.com/wescleyyj)*
+* **WESCLEY JÚNIOR GONÇALVES NAVARRO** — *[GitHub](https://github.com/wescleyj)*
