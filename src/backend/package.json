@@ -11,7 +11,7 @@
     "test": "node --test src/security.test.js"
   },
   "dependencies": {
-    "dotenv": "^16.4.7",
+    "dotenv": "^18.0.10",
     "express": "^4.21.2",
     "pg": "^8.13.3"
   }
