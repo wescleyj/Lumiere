@@ -119,4 +119,4 @@ cd ../backend && npm start
 * **GIOVANNI ESTEVAM DOS SANTOS** — *[GitHub](https://github.com/mavettse)*
 * **JOÃO VITOR LOPES FAGUNDES** — *[GitHub](https://github.com/joaovitorf4)*
 * **RAFAEL EUSTÁQUIO PINTO** — *[GitHub](https://github.com/rafaelrat)*
-* **WESCLEY JÚNIOR GONÇALVES NAVARRO** — *[GitHub](https://github.com/wescleyj)*
+* **WESCLEY JÚNIOR GONÇALVES NAVARRO** — *[GitHub](https://github.com/wescleyj)* · *[wescley.dev](https://wescley.dev)*
