@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HttpError, pool, query, withTransaction } from '../db.js';
+import { PASSWORD_MASK, hidePassword, passwordToStore } from '../security.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const SQL_DIR = resolve(__dirname, '../../../../sql');
@@ -103,7 +104,7 @@ export async function getFullState(client = pool) {
 
   return {
     planos: planosRes.rows,
-    usuarios: usuariosRes.rows,
+    usuarios: usuariosRes.rows.map(hidePassword),
     assinaturas: assinaturasRes.rows.map(serializeAssinatura),
     perfis: perfisRes.rows,
     generos: generosRes.rows,
@@ -191,13 +192,13 @@ export const crudServices = {
   usuarios: {
     async list() {
       const { rows } = await query('SELECT * FROM vw_usuario_detalhes ORDER BY id_usuario ASC');
-      return rows;
+      return rows.map(hidePassword);
     },
     async create(payload) {
       const nome = String(payload.nome || '').trim();
       const email = String(payload.email || '').trim().toLowerCase();
       const cpf = normalizeCpf(payload.cpf);
-      const senha = String(payload.senha || '').trim() || '••••••••';
+      const senha = passwordToStore(payload.senha);
       const dataNascimento = String(payload.data_nascimento || '').trim();
       const dataCadastro = String(payload.data_cadastro || todayIsoDate()).trim();
       const perfilInicialNome =
@@ -228,7 +229,7 @@ export const crudServices = {
           'SELECT * FROM vw_usuario_detalhes WHERE id_usuario = $1',
           [idUsuario]
         );
-        return viewRes.rows[0];
+        return hidePassword(viewRes.rows[0]);
       });
     },
     async update(key, payload) {
@@ -239,7 +240,7 @@ export const crudServices = {
       const nome = String(payload.nome || '').trim();
       const email = String(payload.email || '').trim().toLowerCase();
       const cpf = normalizeCpf(payload.cpf);
-      const senha = String(payload.senha || '').trim() || existing.rows[0].senha;
+      const senha = passwordToStore(payload.senha, existing.rows[0].senha);
       const dataNascimento = String(payload.data_nascimento || '').trim();
       const dataCadastro = String(payload.data_cadastro || existing.rows[0].data_cadastro).trim();
 
@@ -254,7 +255,7 @@ export const crudServices = {
         [nome, email, cpf, senha, dataNascimento, dataCadastro, id]
       );
       const { rows } = await query('SELECT * FROM vw_usuario_detalhes WHERE id_usuario = $1', [id]);
-      return rows[0];
+      return hidePassword(rows[0]);
     },
     async remove(key) {
       const id = toInt(key, 'usuário');

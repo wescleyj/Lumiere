@@ -2,18 +2,20 @@ import { existsSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import express from 'express';
-import cors from 'cors';
 import dotenv from 'dotenv';
 import apiRouter from './routes/api.js';
 import { mapPgError } from './db.js';
+import { rejectCrossSite } from './security.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: resolve(__dirname, '../.env') });
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3001;
+// The app has no authentication: listen only on this machine unless told otherwise.
+const HOST = process.env.HOST || '127.0.0.1';
 
-app.use(cors());
+app.use(rejectCrossSite);
 app.use(express.json({ limit: '1mb' }));
 
 app.use('/api', apiRouter);
@@ -39,6 +41,6 @@ app.use((err, _req, res, _next) => {
   res.status(status).json({ ok: false, error: message });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, HOST, () => {
   console.log(`Lumiere API em execução na porta http://localhost:${PORT}`);
 });
